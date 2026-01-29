@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon SEO Mastery - Pillar 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF9900;
+            --secondary: #146EB4;
+            --dark: #0F1419;
+            --light: #F5F5F5;
+            --success: #067D62;
+            --danger: #C7511F;
+            --warning: #FFB800;
+            --accent: #00A8E1;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0F1419 0%, #1A2332 100%);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            background: linear-gradient(135deg, #1A2332 0%, #0F1419 100%);
+            border-radius: 24px;
+            padding: 60px;
+            min-height: 700px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 153, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .slide-header {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 40px;
+        }
+
+        .slide-number {
+            font-size: 14px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(255, 153, 0, 0.1);
+            border-radius: 20px;
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--warning) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        .content-section {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 153, 0, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 153, 0, 0.2);
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 153, 0, 0.15);
+            border: 1px solid var(--primary);
+            border-radius: 25px;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, rgba(20, 110, 180, 0.1) 0%, rgba(255, 153, 0, 0.1) 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .feature-box h4 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-box p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .warning-box {
+            background: rgba(199, 81, 31, 0.1);
+            border: 2px solid var(--danger);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                border-color: var(--danger);
+            }
+            50% {
+                border-color: var(--warning);
+            }
+        }
+
+        .warning-box h4 {
+            color: var(--danger);
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .warning-box p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .do-box {
+            background: rgba(6, 125, 98, 0.15);
+            border-left: 4px solid var(--success);
+            padding: 15px 20px;
+            border-radius: 8px;
+        }
+
+        .avoid-box {
+            background: rgba(199, 81, 31, 0.15);
+            border-left: 4px solid var(--danger);
+            padding: 15px 20px;
+            border-radius: 8px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .list-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .list-content h4 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .list-content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--warning) 100%);
+            color: var(--dark);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 153, 0, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            width: 35px;
+            border-radius: 6px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stagger-delay-1 { animation-delay: 0.1s; }
+        .stagger-delay-2 { animation-delay: 0.2s; }
+        .stagger-delay-3 { animation-delay: 0.3s; }
+        .stagger-delay-4 { animation-delay: 0.4s; }
+        .stagger-delay-5 { animation-delay: 0.5s; }
+        .stagger-delay-6 { animation-delay: 0.6s; }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .slide-title {
+                font-size: 36px;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="slide-number">Pillar 1</div>
+                <h1 class="slide-title">Amazon SEO Mastery</h1>
+                <p class="slide-subtitle">The Foundation of Organic Visibility</p>
+            </div>
+            <div class="content-section">
+                <div style="text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <span class="hero-icon">🔍</span>
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px;">Search Engine Optimization</h2>
+                    <p style="font-size: 22px; color: rgba(255, 255, 255, 0.7); max-width: 700px; margin: 0 auto; line-height: 1.6;">
+                        Without proper SEO, your products simply won't show up in relevant searches. Master the fundamentals to dominate Amazon search rankings.
+                    </p>
+                </div>
+                <div class="info-card" style="animation-delay: 0.3s;">
+                    <p style="text-align: center; font-size: 18px;">
+                        <span class="highlight">For E-commerce Executives</span> | Amazon Seller Account Optimization
+                    </p>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()" disabled>Previous</button>
+                <div class="progress-dots">
+                    <div class="dot active" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: What SEO Includes -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Core Components</div>
+                <h1 class="slide-title">What SEO Includes</h1>
+                <p class="slide-subtitle">The 4 Essential Elements</p>
+            </div>
+            <div class="content-section">
+                <div class="list-item stagger-delay-1">
+                    <div class="list-icon">📝</div>
+                    <div class="list-content">
+                        <h4>Title</h4>
+                        <p>Should include primary keyword + key benefits (5-7 words for impact). This is your most important real estate.</p>
+                    </div>
+                </div>
+                <div class="list-item stagger-delay-2">
+                    <div class="list-icon">🎯</div>
+                    <div class="list-content">
+                        <h4>Bullet Points</h4>
+                        <p>5 bullets addressing features, benefits, and pain points. Clear, scannable, benefit-focused content.</p>
+                    </div>
+                </div>
+                <div class="list-item stagger-delay-3">
+                    <div class="list-icon">📄</div>
+                    <div class="list-content">
+                        <h4>Description</h4>
+                        <p>Longer-form content with secondary keywords and use cases. Tell your product story here.</p>
+                    </div>
+                </div>
+                <div class="list-item stagger-delay-4">
+                    <div class="list-icon">🔐</div>
+                    <div class="list-content">
+                        <h4>Backend Search Terms</h4>
+                        <p>Hidden keywords that don't appear in visible content (250 characters). Your secret SEO weapon.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot active" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 3: SEO Reality Check -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Reality Check</div>
+                <h1 class="slide-title">How Amazon's Algorithm Works</h1>
+                <p class="slide-subtitle">Understanding the Truth</p>
+            </div>
+            <div class="content-section">
+                <div class="info-card stagger-delay-1">
+                    <h3>🎯 Relevance + Conversion</h3>
+                    <p>
+                        Amazon's algorithm cares about both <span class="highlight">relevance</span> AND <span class="highlight">conversion</span>. 
+                        A keyword needs to appear in your listing (title, bullets, description, or backend), but only for keywords where your product actually solves the customer's problem.
+                    </p>
+                </div>
+                <div class="warning-box stagger-delay-2">
+                    <h4>⚠️ Critical Warning</h4>
+                    <p>
+                        <strong>Keyword stuffing = poor conversions = Amazon will demote you.</strong><br><br>
+                        The algorithm is smart enough to detect when you're gaming the system. Focus on natural language that converts, not just keyword density.
+                    </p>
+                </div>
+                <div class="grid-2" style="margin-top: 25px;">
+                    <div class="feature-box stagger-delay-3">
+                        <h4>✅ What Works</h4>
+                        <p>Natural keyword integration that reads well and converts customers into buyers.</p>
+                    </div>
+                    <div class="feature-box stagger-delay-4">
+                        <h4>❌ What Fails</h4>
+                        <p>Awkward keyword stuffing that hurts readability and tanks your conversion rate.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot active" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Best Practices Table -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Best Practices</div>
+                <h1 class="slide-title">SEO Optimization Guide</h1>
+                <p class="slide-subtitle">Do This, Not That</p>
+            </div>
+            <div class="content-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Do This</th>
+                            <th>Avoid This</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary Keywords</strong></td>
+                            <td class="do-box">Place in title first, use natural language</td>
+                            <td class="avoid-box">Keyword stuffing or repeating the same word</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bullet Points</strong></td>
+                            <td class="do-box">Focus on benefits and features clearly</td>
+                            <td class="avoid-box">Walls of text or overly technical jargon</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend Terms</strong></td>
+                            <td class="do-box">Use high-volume, long-tail keywords</td>
+                            <td class="avoid-box">Competitor brand names or irrelevant terms</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Description</strong></td>
+                            <td class="do-box">Tell product story and use cases</td>
+                            <td class="avoid-box">Repeating information from bullets</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot active" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 5: Title Example -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Example 1/4</div>
+                <h1 class="slide-title">Title Example</h1>
+                <p class="slide-subtitle">200 Characters Maximum</p>
+            </div>
+            <div class="content-section">
+                <div class="info-card stagger-delay-1" style="background: rgba(255, 153, 0, 0.1); border-color: var(--primary);">
+                    <h3>📝 Character Limit: 200</h3>
+                    <p><strong>Strategy:</strong> Brand + Primary keyword first + key benefits</p>
+                </div>
+                <div class="feature-box stagger-delay-2" style="border-left-color: #FF9900; background: rgba(255, 255, 255, 0.08); padding: 30px;">
+                    <h4 style="color: #FFB800; margin-bottom: 15px;">Your ACTUAL LEDSone Product Title:</h4>
+                    <p style="font-size: 17px; line-height: 1.8; color: white; font-weight: 500;">
+                        "LEDSone Vintage 4W 2700K E27 LED Diamond Shape Edison Light Bulb Decorative Glass Nostalgic Non Dimmable Ambient Angle Spiral Large Screw Bulb Warm Light Atmosphere Lights for Home Decor"
+                    </p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255, 153, 0, 0.3);">
+                        <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6);">Character count: 186/200</p>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="feature-box stagger-delay-3" style="border-left-color: #067D62;">
+                        <h4>✅ Brand-First Strategy Applied</h4>
+                        <p style="font-size: 13px;">Notice how LEDSone brand name is first (strong brand positioning), followed by product type (Vintage Edison), specs (4W 2700K E27), and key benefits (Decorative, Warm Light, Home Decor)</p>
+                    </div>
+                    <div class="feature-box stagger-delay-4" style="border-left-color: #00A8E1;">
+                        <h4>✅ NEW Keywords Order</h4>
+                        <p>• Brand First: LEDSone<br>• Product Type: Vintage Edison<br>• Key Specs: 4W 2700K E27<br>• Design: Diamond Shape<br>• Benefits: Warm Nostalgic Light</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot active" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 6: Bullet Points Example -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Example 2/4</div>
+                <h1 class="slide-title">Bullet Points Example</h1>
+                <p class="slide-subtitle">5 Bullets × 250 Characters Each</p>
+            </div>
+            <div class="content-section" style="overflow-y: auto; max-height: 480px; padding-right: 10px;">
+                <div class="info-card stagger-delay-1" style="background: rgba(20, 110, 180, 0.1); border-color: var(--secondary);">
+                    <h3>🎯 Character Limit: 250 per bullet</h3>
+                    <p><strong>Format:</strong> Benefit → Feature → Outcome</p>
+                </div>
+                <div class="feature-box stagger-delay-2" style="border-left-color: #146EB4; background: rgba(255, 255, 255, 0.05); padding: 20px; margin-top: 15px;">
+                    <h4 style="color: #00A8E1;">Bullet 1:</h4>
+                    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">
+                        <strong>VINTAGE EDISON AESTHETIC:</strong> Authentic filament design brings timeless charm and elegance. Premium decorative glass with nostalgic appeal. Perfect for living rooms, bedrooms, restaurants, and designer spaces. Adds character to any home decor.
+                    </p>
+                    <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;">239/250 characters</p>
+                </div>
+                <div class="feature-box stagger-delay-3" style="border-left-color: #146EB4; background: rgba(255, 255, 255, 0.05); padding: 20px; margin-top: 15px;">
+                    <h4 style="color: #00A8E1;">Bullet 2:</h4>
+                    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">
+                        <strong>ENERGY EFFICIENT 4W LED:</strong> Save 85% on electricity versus incandescent bulbs. Uses only 4W power for warm ambient light. Eco-friendly LED technology reduces carbon footprint while lowering energy bills and providing long-lasting reliability.
+                    </p>
+                    <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;">239/250 characters</p>
+                </div>
+                <div class="feature-box stagger-delay-4" style="border-left-color: #146EB4; background: rgba(255, 255, 255, 0.05); padding: 20px; margin-top: 15px;">
+                    <h4 style="color: #00A8E1;">Bullet 3:</h4>
+                    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">
+                        <strong>25,000 HOUR LIFESPAN:</strong> Long-lasting LED technology eliminates frequent bulb replacements. Enjoy 15+ years of reliable performance with typical daily use. Durable construction withstands power fluctuations, providing consistent warm lighting for years.
+                    </p>
+                    <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;">223/250 characters</p>
+                </div>
+                <div class="feature-box stagger-delay-5" style="border-left-color: #146EB4; background: rgba(255, 255, 255, 0.05); padding: 20px; margin-top: 15px;">
+                    <h4 style="color: #00A8E1;">Bullet 4:</h4>
+                    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">
+                        <strong>WARM WHITE 2700K LIGHT:</strong> Perfect amber-toned 2700K color temperature creates cozy, relaxing ambiance. Ideal for bedrooms, living rooms, restaurants, and bars. Non-dimmable fixed brightness provides consistent warm lighting perfect for decorative vintage aesthetic displays.
+                    </p>
+                    <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;">235/250 characters</p>
+                </div>
+                <div class="feature-box stagger-delay-6" style="border-left-color: #146EB4; background: rgba(255, 255, 255, 0.05); padding: 20px; margin-top: 15px;">
+                    <h4 style="color: #00A8E1;">Bullet 5:</h4>
+                    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">
+                        <strong>PACK OF 2 - GREAT VALUE:</strong> Get two premium vintage bulbs at excellent price. Outfit multiple fixtures and rooms with matching aesthetic. E27 base fits most standard lamps and light fixtures. Perfect gift set for vintage home decor enthusiasts.
+                    </p>
+                    <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;">225/250 characters</p>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot active" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 7: Description Example -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Example 3/4</div>
+                <h1 class="slide-title">Description Example</h1>
+                <p class="slide-subtitle">2000 Characters Maximum</p>
+            </div>
+            <div class="content-section" style="overflow-y: auto; max-height: 480px; padding-right: 10px;">
+                <div class="info-card stagger-delay-1" style="background: rgba(6, 125, 98, 0.1); border-color: var(--success);">
+                    <h3>📄 Character Limit: 2000</h3>
+                    <p><strong>Purpose:</strong> Tell your product story, use cases, and include secondary keywords naturally</p>
+                </div>
+                <div class="feature-box stagger-delay-2" style="border-left-color: #067D62; background: rgba(255, 255, 255, 0.05); padding: 25px; margin-top: 15px;">
+                    <h4 style="color: #067D62; margin-bottom: 15px;">Example Description:</h4>
+                    <p style="font-size: 15px; line-height: 1.8; color: rgba(255, 255, 255, 0.85);">
+                        <strong>Authentic Vintage Charm Meets Modern Efficiency</strong><br><br>
+                        
+                        LEDSone Vintage Edison bulbs bring nostalgic beauty to any space. These decorative LED bulbs feature an authentic Edison-style spiral filament design with premium amber glass. Perfect for creating a warm, inviting atmosphere in homes, restaurants, cafes, and boutique spaces. Each bulb delivers 2700K warm white light that complements vintage and industrial decor perfectly.<br><br>
+                        
+                        <strong>Eco-Friendly Without Compromise</strong><br><br>
+                        
+                        Using only 4W power, these bulbs save up to 85% on electricity compared to traditional incandescent alternatives. Get the same warm aesthetic with a fraction of the energy consumption. The long-lasting 25,000-hour lifespan means fewer replacements and less waste - perfect for those who care about the environment.<br><br>
+                        
+                        <strong>Perfect for Every Design Style</strong><br><br>
+                        
+                        Whether you're designing a vintage industrial loft, a cozy bedroom retreat, a trendy restaurant, or a stylish home bar, these Edison bulbs add authentic character. The non-dimmable design provides consistent warm lighting that showcases the beautiful filament patterns. Compatible with any E27 standard light socket.<br><br>
+                        
+                        <strong>What's in the Box</strong><br><br>
+                        
+                        • 2x LEDSone Vintage Edison LED Bulbs (4W 2700K E27)<br>
+                        • Premium amber glass with decorative spiral filament<br>
+                        • Energy Efficiency Certificate<br>
+                        • User Manual & Installation Guide<br>
+                        • Lifetime Customer Support<br><br>
+                        
+                        Upgrade your lighting to timeless vintage elegance. Thousands of customers trust LEDSone for authentic, energy-efficient vintage lighting solutions.
+                    </p>
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(6, 125, 98, 0.3);">
+                        <p style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">Character count: ~1,505/2000</p>
+                    </div>
+                </div>
+                <div class="info-card stagger-delay-3" style="margin-top: 15px;">
+                    <h3>💡 Description Tips</h3>
+                    <p>• Use section headers for readability<br>• Include use case scenarios<br>• Add secondary keywords naturally<br>• Mention what's included in the box<br>• Tell your brand story</p>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot active" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 8: Backend Search Terms Example -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Example 4/4</div>
+                <h1 class="slide-title">Backend Search Terms</h1>
+                <p class="slide-subtitle">250 Bytes Maximum (Hidden Keywords)</p>
+            </div>
+            <div class="content-section">
+                <div class="info-card stagger-delay-1" style="background: rgba(199, 81, 31, 0.1); border-color: var(--danger);">
+                    <h3>🔐 Character Limit: 250 bytes</h3>
+                    <p><strong>Important:</strong> These keywords are HIDDEN from customers but indexed by Amazon's search algorithm</p>
+                </div>
+                <div class="feature-box stagger-delay-2" style="border-left-color: #C7511F; background: rgba(255, 255, 255, 0.08); padding: 30px; margin-top: 20px;">
+                    <h4 style="color: #FFB800; margin-bottom: 15px;">Example Backend Keywords:</h4>
+                    <p style="font-size: 16px; line-height: 1.9; color: white; font-weight: 500;">
+                        vintage edison bulb led lamp decorative filament 2700k warm white e27 retro antique nostalgic dimmable non-dimmable home decor lighting bedroom living room restaurant cafe bar vintage industrial style energy efficient
+                    </p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(199, 81, 31, 0.3);">
+                        <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6);">Character count: ~217/250 bytes</p>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 25px;">
+                    <div class="feature-box stagger-delay-3" style="border-left-color: #067D62;">
+                        <h4>✅ Do Include</h4>
+                        <p style="font-size: 14px;">
+                            • Synonyms (bulb, lamp, light)<br>
+                            • Alternative spellings<br>
+                            • Long-tail keywords<br>
+                            • Color/feature variants<br>
+                            • Use case scenarios<br>
+                            • Compatible fixtures
+                        </p>
+                    </div>
+                    <div class="feature-box stagger-delay-4" style="border-left-color: #C7511F;">
+                        <h4>❌ Don't Include</h4>
+                        <p style="font-size: 14px;">
+                            • Repeated keywords<br>
+                            • Competitor brands<br>
+                            • ASIN numbers<br>
+                            • Special characters<br>
+                            • Subjective claims<br>
+                            • Your own brand name
+                        </p>
+                    </div>
+                </div>
+                <div class="warning-box stagger-delay-5" style="margin-top: 20px;">
+                    <h4>💡 Pro Strategy</h4>
+                    <p>Use Helium 10 Cerebro to find what keywords competitors rank for, then add those keywords here if you haven't used them in your visible listing. This maximizes your keyword coverage without cluttering your title and bullets!</p>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot active" onclick="goToSlide(7)"></div>
+                    <div class="dot" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()">Next</button>
+            </div>
+        </div>
+
+        <!-- Slide 9: Final Takeaway -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Remember</div>
+                <h1 class="slide-title">The Complete Picture</h1>
+                <p class="slide-subtitle">SEO is Just the Beginning</p>
+            </div>
+            <div class="content-section">
+                <div class="grid-2" style="margin-bottom: 30px;">
+                    <div class="info-card stagger-delay-1">
+                        <h3>🎯 SEO Gets You Visible</h3>
+                        <p>Proper keyword optimization ensures customers can <strong>find</strong> your product when they search.</p>
+                    </div>
+                    <div class="info-card stagger-delay-2">
+                        <h3>🎨 Design Gets You Sales</h3>
+                        <p>Once they find you, design and presentation determines if they <strong>buy</strong> from you.</p>
+                    </div>
+                </div>
+                <div class="warning-box stagger-delay-3">
+                    <h4>⚠️ Important: SEO Alone Won't Make You Successful</h4>
+                    <p>
+                        Good rankings mean nothing if your listing doesn't convert clicks into sales. 
+                        This is why <span class="highlight">Design (Pillar 2)</span> is equally critical.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>The Formula:</strong> Great SEO + Great Design = Maximum Sales
+                    </p>
+                </div>
+                <div style="text-align: center; margin-top: 40px;" class="stagger-delay-4">
+                    <div style="display: inline-flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                        <span class="pill">Visibility First</span>
+                        <span class="pill">Conversion Second</span>
+                        <span class="pill">Both Essential</span>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevSlide()">Previous</button>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                    <div class="dot" onclick="goToSlide(3)"></div>
+                    <div class="dot" onclick="goToSlide(4)"></div>
+                    <div class="dot" onclick="goToSlide(5)"></div>
+                    <div class="dot" onclick="goToSlide(6)"></div>
+                    <div class="dot" onclick="goToSlide(7)"></div>
+                    <div class="dot active" onclick="goToSlide(8)"></div>
+                </div>
+                <button class="btn-next" onclick="nextSlide()" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            // Update button states
+            document.querySelectorAll('.btn-prev').forEach(btn => {
+                btn.disabled = index === 0;
+            });
+            document.querySelectorAll('.btn-next').forEach(btn => {
+                btn.disabled = index === slides.length - 1;
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
